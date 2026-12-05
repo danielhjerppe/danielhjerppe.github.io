@@ -48,7 +48,25 @@ a.l:hover{color:var(--hover,var(--accent));text-decoration-color:var(--hover,var
 .filters button[aria-pressed="true"]{background:var(--active,var(--ink));color:#fff;border-color:var(--active,var(--ink))}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(16px,2.5vw,32px);padding-bottom:96px}
 .item{all:unset;display:block;align-self:start;width:100%;min-width:0;max-width:100%;text-align:left;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.item{position:relative}
 .item .cover{width:100%}
+/* Stacks: a messy pile of covers that fans out slightly on hover */
+.pile{position:relative;aspect-ratio:1}
+.pile .cover{position:absolute;inset:0;transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 24px -12px rgba(0,0,0,.45)}
+.stack:hover .pile .cover{transform:translate(calc(var(--x)*1.7),calc(var(--y)*1.7)) rotate(calc(var(--r)*1.8))}
+.pile .n{position:absolute;top:-8px;right:-8px;z-index:9;min-width:26px;height:26px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1;font-variant-numeric:tabular-nums}
+.stack.away .pile{visibility:hidden}
+/* Stack panel: a floating box the pile opens into */
+#stk{width:min(94vw,calc(var(--cols)*230px + (var(--cols) - 1)*24px + 68px));max-height:none;overflow:visible;background:none;border-radius:20px;animation:none}
+#stk::backdrop{animation:fade .3s ease}
+@keyframes fade{from{opacity:0}}
+#stk .surf{position:absolute;inset:0;z-index:-1;background:var(--bg);border-radius:20px;box-shadow:0 30px 80px -24px rgba(0,0,0,.55)}
+.sp{position:relative;padding:34px;max-height:90vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sp.anim{overflow:visible}
+.sp>.t{font-size:clamp(26px,3vw,34px);margin-right:70px}
+.sp>.a{margin-bottom:24px}
+.sgrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:28px 24px}
+@media (max-width:860px){#stk{width:94vw}.sp{padding:22px}.sgrid{grid-template-columns:repeat(var(--cols-s),minmax(0,1fr));gap:24px 16px}}
 .item .t,.item .a{overflow-wrap:anywhere}
 body{-webkit-text-size-adjust:100%}
 .item:focus-visible,.filters button:focus-visible,a:focus-visible,.x:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -113,13 +131,15 @@ dialog[open]{animation:pop .35s ease}
 <footer><span>Made by Daniel Hjerppe, 2026. Thanks Claude!</span><span style="font-family:Newsreader,Georgia,serif;font-style:italic;font-size:15.5px">"The best drums are the ones you don't have to haul yourself."</span></footer>
 </div>
 
+<dialog id="stk" aria-label="Stack"></dialog>
 <dialog id="dlg" aria-label="Album details"></dialog>
 
 <script>
 /* ---- EDIT YOUR WORK HERE ----
    roles: any of "Drums", "Production", "Mixing" (or add your own, e.g. "Mastering")
    playlist: link to Spotify / Bandcamp / YouTube etc. (leave "" to hide the button)
-   img: optional cover image as a data: URI. Without it, a generated placeholder is shown. */
+   img: optional cover image as a data: URI. Without it, a generated placeholder is shown.
+   stack: optional name. Cards with the same name are piled into one stack (placed where the first one is) until clicked. */
 const WORK=[
  {artist:"Kuusikoski feat. SIRÉN",
  title:"Hall of Fame",
@@ -139,6 +159,7 @@ const WORK=[
  img:"images/wentus_familymeeting.jpg", 
  btnLabel:"",
  embed:"",
+ stack:"Wentus logos",
  fav: false,
  note:"A logo for the second Family Meeting at Aleksanterin Teatteri, Helsinki."},
 
@@ -149,6 +170,7 @@ const WORK=[
  playlist:"",
  img:"images/wentusfest_blue.jpg", 
  btnLabel:"",
+ stack:"Wentus logos",
  note:"A logo for Wentusfest, a festival celebrating 40 years of Wentus Blues Band. Printed on poster, t-shirts etc."},
 
  {artist:"Zacharias Holmkvist Quartet",
@@ -455,6 +477,7 @@ const WORK=[
 //  btnLabel:"",
 //  embed:"",
 //  fav: false,
+//  stack:"",
 //  note:""},
 
 ];
@@ -506,14 +529,31 @@ const rolesHtml=w=>`<div class="roles">${w.roles.map(r=>`<span>${esc(r)}</span>`
 const grid=document.getElementById("grid"),dlg=document.getElementById("dlg"),fl=document.getElementById("filters");
 let cur="All";
 
-function render(){
- grid.innerHTML=WORK.map((w,i)=>({w,i})).filter(o=>cur=="All"||o.w.roles.includes(cur)).map(({w,i})=>
- `<button class="item${w.fav?" fav":""}" data-i="${i}" aria-label="${esc(w.title)} by ${esc(w.artist)}, open details"><div class="cover">${cover(w,i)}</div>
- <div class="meta"><div><div class="t">${esc(w.title)}</div><div class="a">${esc(w.artist)}</div></div><div class="y">${w.year}</div></div>${rolesHtml(w)}</button>`).join("");
+const card=({w,i})=>`<button class="item${w.fav?" fav":""}" data-i="${i}" aria-label="${esc(w.title)} by ${esc(w.artist)}, open details"><div class="cover">${cover(w,i)}</div>
+ <div class="meta"><div><div class="t">${esc(w.title)}</div><div class="a">${esc(w.artist)}</div></div><div class="y">${w.year}</div></div>${rolesHtml(w)}</button>`;
+/* Stacks: cards sharing a `stack` name show as one pile that opens into a floating panel.
+   TILT is x px, y px, degrees for the top three layers, top first */
+const TILT=[[0,0,-1.5],[7,-5,4],[-6,4,-5]];
+let groups={};
+const about=g=>{const ws=g.map(o=>o.w),as=[...new Set(ws.map(w=>w.artist))],ys=ws.map(w=>w.year),y0=Math.min(...ys),y1=Math.max(...ys);
+ return {artist:as.length>1?"Various":as[0],years:y0==y1?y0:y0+"–"+y1,roles:[...new Set(ws.flatMap(w=>w.roles))]}};
+function pile(s,g){
+ const a=about(g);
+ return `<button class="item stack" data-stack="${esc(s)}" aria-haspopup="dialog" aria-label="${esc(s)}, stack of ${g.length}, open"><div class="pile">${g.slice(0,3).map((o,k)=>
+  `<div class="cover" style="--x:${TILT[k][0]}px;--y:${TILT[k][1]}px;--r:${TILT[k][2]}deg;z-index:${3-k}">${cover(o.w,o.i)}</div>`).join("")}<span class="n">${g.length}</span></div>
+ <div class="meta"><div><div class="t">${esc(s)}</div><div class="a">${esc(a.artist)}</div></div><div class="y">${a.years}</div></div>${rolesHtml(a)}</button>`;
+}
+const glow=root=>root.querySelectorAll(".item.fav").forEach(el=>{const w=WORK[+el.dataset.i],cv=el.querySelector(".cover");
+ if(w.glow)cv.style.setProperty("--glow",w.glow);
+ else if(w.img)artColor(w.img).then(c=>{if(c)cv.style.setProperty("--glow",c)});});
 
- grid.querySelectorAll(".item.fav").forEach(el=>{const w=WORK[+el.dataset.i],cv=el.querySelector(".cover");
-  if(w.glow)cv.style.setProperty("--glow",w.glow);
-  else if(w.img)artColor(w.img).then(c=>{if(c)cv.style.setProperty("--glow",c)});});
+function render(){
+ const vis=WORK.map((w,i)=>({w,i})).filter(o=>cur=="All"||o.w.roles.includes(cur)),seen=new Set();
+ groups={};vis.forEach(o=>{if(o.w.stack)(groups[o.w.stack]??=[]).push(o)});
+ grid.innerHTML=vis.map(o=>{const s=o.w.stack,g=s&&groups[s];
+  if(!g||g.length<2)return card(o);
+  if(seen.has(s))return"";seen.add(s);return pile(s,g)}).join("");
+ glow(grid);
 }
 /* Glow colour taken from the artwork: a saturation-weighted average, tuned to stay visible on light and dark */
 const glowCache={};
@@ -544,14 +584,63 @@ function setRole(r){
 }
 document.querySelectorAll(".role-link").forEach(a=>
   a.addEventListener("click",()=>setRole(a.dataset.role)));
-grid.onclick=e=>{
- const b=e.target.closest(".item");if(!b)return;const i=+b.dataset.i,w=WORK[i];
+/* Stack panel: covers fly from the pile into the panel and back (FLIP) */
+const stk=document.getElementById("stk"),calm=matchMedia("(prefers-reduced-motion:reduce)");
+const box=el=>el.getBoundingClientRect(),mid=r=>[r.left+r.width/2,r.top+r.height/2],
+ go=(el,kf,d=0,fill="backwards")=>el.animate(kf,{duration:480,delay:d,easing:"cubic-bezier(.2,.8,.2,1)",fill}),
+ pileOf=s=>grid.querySelector(`.stack[data-stack="${CSS.escape(s)}"]`),
+ onPile=(pr,n,k)=>{const [px,py]=mid(pr),[nx,ny]=mid(n),t=TILT[Math.min(k,2)]; /* puts a cover with rect n onto pile layer k */
+  return `translate(${px-nx+t[0]}px,${py-ny+t[1]}px) scale(${pr.width/n.width}) rotate(${t[2]}deg)`},
+ chrome=()=>[stk.querySelector(".surf"),...stk.querySelectorAll(".sp>:not(.sgrid)")];
+function openStack(s){
+ const g=groups[s],p=pileOf(s),a=about(g),c=Math.min(g.length,3);
+ stk.style.setProperty("--cols",c);stk.style.setProperty("--cols-s",Math.min(c,2));stk.dataset.stack=s;
+ stk.innerHTML=`<div class="surf"></div><div class="sp"><button class="x" aria-label="Close">Close</button>
+ <div class="t">${esc(s)}</div><div class="a">${esc(a.artist)}, ${a.years}</div><div class="sgrid">${g.map(o=>card(o)).join("")}</div></div>`;
+ glow(stk);stk.showModal();
+ if(calm.matches)return;
+ const pr=box(p.querySelector(".pile")),sp=stk.querySelector(".sp"),items=[...stk.querySelectorAll(".item")];
+ p.classList.add("away");sp.classList.add("anim");setTimeout(()=>sp.classList.remove("anim"),600+items.length*40);
+ chrome().forEach((el,k)=>go(el,[{opacity:0,transform:k?"none":"scale(.94)"},{opacity:1,transform:"none"}],k?150:0));
+ items.forEach((el,k)=>{const cv=el.querySelector(".cover");el.style.zIndex=items.length-k;
+  go(cv,[{transform:onPile(pr,box(cv),k)},{transform:"none"}],k*40);
+  [...el.children].slice(1).forEach(m=>go(m,[{opacity:0},{opacity:1}],200+k*40))});
+}
+function closeStack(){
+ if(!stk.open||stk.dataset.closing)return;
+ const p=pileOf(stk.dataset.stack);
+ if(calm.matches||!p)return stk.close();
+ stk.dataset.closing=1;document.activeElement?.blur();
+ const pr=box(p.querySelector(".pile")),items=[...stk.querySelectorAll(".item")];
+ stk.querySelector(".sp").classList.add("anim");
+ chrome().forEach((el,k)=>go(el,[{opacity:1},{opacity:0,transform:k?"none":"scale(.96)"}],k?0:80,"forwards"));
+ try{stk.animate([{opacity:1},{opacity:0}],{duration:480,fill:"forwards",pseudoElement:"::backdrop"})}catch(e){}
+ items.forEach((el,k)=>{const cv=el.querySelector(".cover");
+  [...el.children].slice(1).forEach(m=>go(m,[{opacity:1},{opacity:0}],0,"forwards"));
+  go(cv,[{transform:"none"},{transform:onPile(pr,box(cv),k)}],(items.length-1-k)*30,"forwards")});
+ setTimeout(()=>stk.close(),480+items.length*30);
+}
+stk.addEventListener("cancel",e=>{e.preventDefault();closeStack()}); /* Esc */
+stk.addEventListener("close",()=>{const p=pileOf(stk.dataset.stack);
+ stk.getAnimations({subtree:true}).forEach(a=>a.cancel());stk.innerHTML="";delete stk.dataset.closing;
+ p?.classList.remove("away");p?.focus({preventScroll:true})});
+
+function details(i){
+ const w=WORK[i];
  dlg.innerHTML=`<div class="dl"><div class="cover">${cover(w,i)}</div><div class="info"><button class="x" aria-label="Close">Close</button>
  <div class="t">${esc(w.title)}</div><div class="a">${esc(w.artist)}, ${w.year}</div>${rolesHtml(w)}
  ${w.note?`<p class="note">${w.note}</p>`:""}
 ${w.embed?`<iframe class="embed" title="Player: ${esc(w.title)}" allow="autoplay *; encrypted-media *;" loading="lazy" height="${w.embedH||175}" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="${esc(w.embed)}"></iframe>`:""}
 ${w.playlist?`<a class="btn" href="${esc(w.playlist)}" target="_blank" rel="noopener">${esc(w.btnLabel||"Listen to the record!")}</a>`:""}</div></div>`;
  dlg.showModal();
+}
+grid.onclick=e=>{
+ const st=e.target.closest(".stack");if(st)return openStack(st.dataset.stack);
+ const b=e.target.closest(".item");if(b)details(+b.dataset.i);
+};
+stk.onclick=e=>{
+ if(e.target===stk||e.target.closest(".x"))return closeStack();
+ const b=e.target.closest(".item");if(b)details(+b.dataset.i);
 };
 dlg.onclick=e=>{if(e.target===dlg||e.target.closest(".x"))dlg.close()};
 dlg.addEventListener("close",()=>{dlg.innerHTML=""}); /* stops any playing embed */
