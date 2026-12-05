@@ -54,7 +54,7 @@ a.l:hover{color:var(--hover,var(--accent));text-decoration-color:var(--hover,var
 .pile{position:relative;aspect-ratio:1}
 .pile .cover{position:absolute;inset:0;transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 24px -12px rgba(0,0,0,.45)}
 .stack:hover .pile .cover{transform:translate(calc(var(--x)*1.7),calc(var(--y)*1.7)) rotate(calc(var(--r)*1.8))}
-.pile .n{position:absolute;top:-8px;right:-8px;z-index:9;min-width:26px;height:26px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1;font-variant-numeric:tabular-nums}
+.pile .n{position:absolute;top:-8px;right:-8px;z-index:9;min-width:26px;height:26px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:var(--badge,var(--ink));color:var(--bg);font-size:12.5px;line-height:1;font-variant-numeric:tabular-nums}
 .stack.away .pile{visibility:hidden}
 /* Stack panel: a floating box the pile opens into */
 #stk{width:min(94vw,calc(var(--cols)*230px + (var(--cols) - 1)*24px + 68px));max-height:none;overflow:visible;background:none;border-radius:20px;animation:none}
@@ -524,8 +524,8 @@ document.addEventListener("focusin",e=>{const el=e.target.closest(T);if(el)pick(
 const brandEl=document.querySelector(".brand"),bi=Math.floor(Math.random()*PAL.light.length);
 const paintBrand=()=>{const c=PAL[now()][bi];brandEl.style.setProperty("--brand",c);lastC=c};
 paintBrand();
-const _t=tb.onclick;tb.onclick=()=>{_t();paintBrand()};
-mq.addEventListener("change",paintBrand);
+const _t=tb.onclick;tb.onclick=()=>{_t();paintBrand();paintBadges()};
+mq.addEventListener("change",()=>{paintBrand();paintBadges()});
 document.querySelectorAll(".mail").forEach(a=>{const m=MAIL_USER+"@"+MAIL_DOMAIN;a.href="mailto:"+m;if(a.hasAttribute("data-show"))a.textContent=m});
 
 const P=[["#2a3cff","#f4f5f6","#000"],["#ff5a36","#000","#f4f5f6"],["#e8e8e3","#2a3cff","#000"],["#000","#f4f5f6","#ff5a36"],["#1c7a5a","#f4f5f6","#000"],["#f2c230","#000","#2a3cff"]];
@@ -555,9 +555,13 @@ const about=g=>{const ws=g.map(o=>o.w),as=[...new Set(ws.map(w=>w.artist))],ys=w
 function pile(s,g){
  const a=about(g);
  return `<button class="item stack" data-stack="${esc(s)}" aria-haspopup="dialog" aria-label="${esc(s)}, stack of ${g.length}, open"><div class="pile">${g.slice(0,3).map((o,k)=>
-  `<div class="cover" style="--x:${TILT[k][0]}px;--y:${TILT[k][1]}px;--r:${TILT[k][2]}deg;z-index:${3-k}">${cover(o.w,o.i)}</div>`).join("")}<span class="n">${g.length}</span></div>
+  `<div class="cover" style="--x:${TILT[k][0]}px;--y:${TILT[k][1]}px;--r:${TILT[k][2]}deg;z-index:${3-k}">${cover(o.w,o.i)}</div>`).join("")}<span class="n" data-c="${badgeOf(s)}">${g.length}</span></div>
  <div class="meta"><div><div class="t">${esc(s)}</div><div class="a">${esc(a.artist)}</div></div><div class="y">${a.years}</div></div>${rolesHtml(a)}</button>`;
 }
+/* Count badge: a random palette colour per stack (kept across filters, never the same twice in a row) */
+const badgeC={};let lastB;
+const badgeOf=s=>badgeC[s]??=(()=>{let c;do c=Math.floor(Math.random()*PAL.light.length);while(c===lastB);return lastB=c})();
+function paintBadges(){grid.querySelectorAll(".pile .n").forEach(n=>n.style.setProperty("--badge",PAL[now()][+n.dataset.c]))}
 const glow=root=>root.querySelectorAll(".item.fav").forEach(el=>{const w=WORK[+el.dataset.i],cv=el.querySelector(".cover");
  if(w.glow)cv.style.setProperty("--glow",w.glow);
  else if(w.img)artColor(w.img).then(c=>{if(c)cv.style.setProperty("--glow",c)});});
@@ -568,7 +572,7 @@ function render(){
  grid.innerHTML=vis.map(o=>{const s=o.w.stack,g=s&&groups[s];
   if(!g||g.length<2)return card(o);
   if(seen.has(s))return"";seen.add(s);return pile(s,g)}).join("");
- glow(grid);
+ glow(grid);paintBadges();
 }
 /* Glow colour taken from the artwork: a saturation-weighted average, tuned to stay visible on light and dark */
 const glowCache={};
