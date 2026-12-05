@@ -226,6 +226,7 @@ const WORK=[
  playlist:"",
  embed:"https://open.spotify.com/embed/track/630uFmtFkSkqcPTSu4XrJ0?utm_source=generator&si=919bd26e594c4860",
  img:"images/michael_bleu_-_voodoo.jpeg",
+ stack:"Michael Bleu",
  note:"I think this was recorded at Midas Studios, since I also play grand piano on this track. A nice shuffle in Mikko's trademark retro style."},
 
  {artist:"Kinaret",
@@ -235,6 +236,7 @@ const WORK=[
  playlist:"",
  img:"images/kinaret_-_hahmo.jpeg",
  embed:"https://open.spotify.com/embed/album/71wRSXTYl2yQkrm5yRnQAQ?utm_source=generator&si=eaa3c9dbac544b17",
+ stack:"Kinaret albums",
  note:"This second Kinaret album was my first full production after moving to <b>Midas Studio</b>. We were very inspired by <b>80's sounds</b> on this record, so there are some Simmons drums and drum machines. I think the deposit refund for all the empty bottles almost paid for this record... ;-)"},
 
  {artist:"Tove H",
@@ -253,6 +255,7 @@ const WORK=[
  playlist:"",
  img:"images/wentus_blues_band_duke_robillard_-_too_much_mustard.jpeg",
  embed:"https://open.spotify.com/embed/album/3qBcJfdrKT98tvXZqcIqsO?utm_source=generator&si=2812da13dc364ae8",
+ stack:"Wentus albums",
  note:"We traveled all the way to <b>Rhode Island, USA</b> to record this with Duke. It was one of the most fun sessions I've been on and the whole trip was an adventure. Really happy with this record, and <b>an honour to play with Duke</b>."},
 
  {artist:"Michael Bleu feat. Nalia",
@@ -262,6 +265,7 @@ const WORK=[
  playlist:"",
  img:"images/michael_bleu_nalia_-_hidas_biisi.jpeg",
  embed:"https://open.spotify.com/embed/track/2fWXdLAWSHneLhKUO9MC4F?utm_source=generator&si=8c61b3e78f8c4f15",
+ stack:"Michael Bleu",
  note:"Produced by <b>Michael Bleu</b>. Probably recorded at my old studio <b>Vasklot Ljudservering</b>."},
 
  {artist:"Fredrik Furu",
@@ -282,6 +286,7 @@ const WORK=[
  playlist:"",
  img:"images/wentus_blues_band_-_yuletide.jpeg",
  embed:"https://open.spotify.com/embed/album/6LgMsXnvqsNMGEo6sEn2SC?utm_source=generator&si=5834d72cf27d4254",
+ stack:"Wentus albums",
  note:"Wentus' christmas album. Recorded at Villa school during one of the warmest summers. Mixed at my old studio <b>Vasklot Ljudservering</b>."},
 
  {artist:"Animor",
@@ -307,6 +312,7 @@ const WORK=[
  img:"images/wentus_blues_band_-_throwback.jpeg", 
  btnLabel:"",
  embed:"https://open.spotify.com/embed/album/2hCWjLrfdf8BuJQySnUrJP?utm_source=generator&si=877b501576904f85",
+ stack:"Wentus albums",
  note:"We recorded this at <b>Villa school</b> in the same building where Wentus has rehearsed since the beginning. Mixed this at <b>Vasklot Ljudservering.</b>"},
 
  {artist:"Sorry Babe",
@@ -317,6 +323,7 @@ const WORK=[
  btnLabel:"",
  fav:true,
  embed:"https://open.spotify.com/embed/track/4X15lOFzjPTIiayfdxd5vL?utm_source=generator&si=43a4d16051a84c18",
+ stack:"Michael Bleu",
  note:"Produced by <b>Michael Bleu</b>. Drums recorded at my old studio Vasklot Ljudservering. I'm really happy with the drum sounds on this one."},
 
 //  {artist:"Fredrik Furu",
@@ -336,6 +343,7 @@ const WORK=[
  img:"images/kinaret_-_himanka.jpeg", 
  btnLabel:"",
  embed:"https://open.spotify.com/embed/album/78mB3EwImgkLgXowZAmgwx?utm_source=generator&si=0924be8f10b343f3",
+ stack:"Kinaret albums",
  note:"We recorded this at <b>Studio 57</b> in Alaveteli on ABBA's old SSL4000E. I mixed it later at <b>Vasklot Ljudservering</b>."},
 
  {artist:"The Napkins",
@@ -376,6 +384,7 @@ const WORK=[
  playlist:"",
  img:"images/thoby_loth_-_skymningsdalen.jpeg", 
  btnLabel:"",
+ stack:"Thoby Loth albums",
  note:""},
 
  {artist:"Various Artists",
@@ -393,6 +402,7 @@ const WORK=[
  playlist:"",
  img:"images/wentus_blues_band_-_lucky_strike_mama.jpeg", 
  btnLabel:"",
+ stack:"Wentus albums",
  note:"This is my first album with Wentus Blues Band after becoming their new drummer. Recorded at Toni Leino's Suprovox studio in Karkkila straight to tape."},
 
  {artist:"The Heartbeat Band",
@@ -439,6 +449,7 @@ const WORK=[
  playlist:"",
  img:"images/stilla_-_hela_havet_stormar.jpg", 
  btnLabel:"",
+ stack:"Stilla albums",
  note:""},
 
  {artist:"Thoby Loth",
@@ -448,6 +459,7 @@ const WORK=[
  playlist:"",
  img:"images/thoby_loth_-_cauldron_of_life.jpg", 
  btnLabel:"",
+ stack:"Thoby Loth albums",
  note:""},
 
  {artist:"Stilla",
@@ -457,6 +469,7 @@ const WORK=[
  playlist:"",
  img:"images/stilla_-_stilla.jpg", 
  btnLabel:"",
+ stack:"Stilla albums",
  note:""},
 
  {artist:"Thoby Loth",
@@ -466,6 +479,7 @@ const WORK=[
  playlist:"",
  img:"images/thoby_loth_-_lagereldarnas_tid.jpg", 
  btnLabel:"",
+ stack:"Thoby Loth albums",
  note:""},
 
 //  {artist:"Template",
@@ -536,7 +550,8 @@ const card=({w,i})=>`<button class="item${w.fav?" fav":""}" data-i="${i}" aria-l
 const TILT=[[0,0,-1.5],[7,-5,4],[-6,4,-5]];
 let groups={};
 const about=g=>{const ws=g.map(o=>o.w),as=[...new Set(ws.map(w=>w.artist))],ys=ws.map(w=>w.year),y0=Math.min(...ys),y1=Math.max(...ys);
- return {artist:as.length>1?"Various":as[0],years:y0==y1?y0:y0+"–"+y1,roles:[...new Set(ws.flatMap(w=>w.roles))]}};
+ const base=as.reduce((x,y)=>x.length<=y.length?x:y); /* e.g. "Band" covers "Band with Guest" */
+ return {artist:as.every(x=>x.includes(base))?base:"Various",years:y0==y1?y0:y0+"–"+y1,roles:[...new Set(ws.flatMap(w=>w.roles))]}};
 function pile(s,g){
  const a=about(g);
  return `<button class="item stack" data-stack="${esc(s)}" aria-haspopup="dialog" aria-label="${esc(s)}, stack of ${g.length}, open"><div class="pile">${g.slice(0,3).map((o,k)=>
