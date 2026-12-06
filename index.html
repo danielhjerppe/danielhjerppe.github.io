@@ -6,7 +6,7 @@
 <meta name="description" content="Daniel Hjerppe. Mostly a drummer, sometimes a producer, animator and graphic designer — and a mechanical engineer by day. Selected work and credits.">
 <title>Daniel Hjerppe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Homemade+Apple&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Homemade+Apple&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{--bg:#f6f6f4;--ink:#1a1a1a;--mute:#74746f;--line:#dcdcd7;--accent:#3d4bd6;
@@ -18,6 +18,19 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
 body{background:var(--bg);color:var(--ink);font-family:"DM Sans",Helvetica,Arial,sans-serif;font-weight:400;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* Typography: real kerning and ligatures, no faked bold/italic, balanced headings, no lone last words */
+html{text-rendering:optimizeLegibility;font-kerning:normal;font-synthesis:none}
+.lead,.note,.t,.a,.bar h2,h1{font-variant-ligatures:common-ligatures contextual;font-variant-numeric:oldstyle-nums proportional-nums}
+.y,.pile .n{font-variant-numeric:lining-nums tabular-nums}
+h1,.bar h2,.t{text-wrap:balance}
+.lead,.sub,.note{text-wrap:pretty}
+.note{hanging-punctuation:first}
+.lead .hang{margin-left:-.42em}
+.lead b,.note b,.lead strong,.note strong{font-weight:600}
+.t{letter-spacing:-.005em}
+.roles{letter-spacing:.01em}
+a.l,a.lname{text-decoration-thickness:1px;text-decoration-skip-ink:auto}
+::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:15px;padding-bottom:15px;font-size:14px}
@@ -126,7 +139,7 @@ dialog[open]{animation:pop .35s ease}
 
 <section class="about">
   <div>
-    <p class="lead">“I'm mostly a <a href="#work" class="l role-link" data-role="Drums">drummer</a>. When I'm not behind a kit, I <a href="#work" class="l role-link" data-role="Recording">record</a>, <a href="#work" class="l role-link" data-role="Mixing">mix</a> and <a href="#work" class="l role-link" data-role="Production">produce</a> music — <a href="#work" class="l role-link" data-role="Animation">animate</a> things that  shouldn't move, and take photographs of things that should. Occasionally there's some light <a href="#work" class="l role-link" data-role="Graphic Design">graphic design</a>, too. <br>By day, I'm a mechanical engineer.”</p>
+    <p class="lead"><span class="hang">“</span>I’m mostly a <a href="#work" class="l role-link" data-role="Drums">drummer</a>. When I’m not behind a kit, I <a href="#work" class="l role-link" data-role="Recording">record</a>, <a href="#work" class="l role-link" data-role="Mixing">mix</a> and <a href="#work" class="l role-link" data-role="Production">produce</a> music — <a href="#work" class="l role-link" data-role="Animation">animate</a> things that  shouldn’t move, and take photographs of things that should. Occasionally there’s some light <a href="#work" class="l role-link" data-role="Graphic Design">graphic design</a>, too. <br>By day, I’m a mechanical engineer.”</p>
     <p class="sub">Based in Vaasa, Finland, from where I keep time with <a class="l" target="_blank" href="https://www.wentusbluesband.com">Wentus Blues Band</a> and Kuusikoski to name a few.</p>
     <div class="links"><a class="l mail" data-show href="#"></a><a class="l" target="_blank" href="https://www.linkedin.com/in/danielhjerppe/">LinkedIn</a><a class="l" target="_blank" href="http://www.youtube.com/@DanielHjerppe">YouTube</a><a class="l" target="_blank" href="https://soundcloud.com/danielhjerppe">SoundCloud</a></div>
   </div>
@@ -138,7 +151,7 @@ dialog[open]{animation:pop .35s ease}
   <div class="grid" id="grid"></div>
 </section>
 
-<footer><span>Made by Daniel Hjerppe, 2026. Thanks Claude!</span><span style="font-family:Newsreader,Georgia,serif;font-style:italic;font-size:15.5px">"The best drums are the ones you don't have to haul yourself."</span></footer>
+<footer><span>Made by Daniel Hjerppe, 2026. Thanks Claude!</span><span style="font-family:Newsreader,Georgia,serif;font-style:italic;font-size:15.5px">“The best drums are the ones you don’t have to haul yourself.”</span></footer>
 </div>
 
 <dialog id="stk" aria-label="Stack"></dialog>
@@ -159,7 +172,7 @@ const WORK=[
  img:"images/kuusikoski_halloffame.jpg", 
  btnLabel:"",
  embed:"https://open.spotify.com/embed/track/7DZ2pgelsJOlXagasoiJM1?utm_source=generator&si=f9f165ac4d7540b7",
- note:"Recorded live at <b>Midas Studios</b>, Replot 31.1.-2.2.2025. The wonderful <b>Josefin Sirén</b> shares vocal duties with Marcus on this song.<br>The layout and photo is by me."},
+ note:"Recorded live at <b>Midas Studios</b>, Replot 31.1.–2.2.2025. The wonderful <b>Josefin Sirén</b> shares vocal duties with Marcus on this song.<br>The layout and photo is by me."},
  
  {artist:"Wentus Blues Band",
  title:"Family Meeting II logo",
@@ -191,7 +204,7 @@ const WORK=[
  img:"images/zacharias_up_ahead.jpeg", 
  btnLabel:"",
  embed:"https://open.spotify.com/embed/album/084fGHqks65BCxYvjP54A6?utm_source=generator&si=f327b426f4424d4f",
- note:"Recorded live at <b>Midas Studios</b>, Replot 16.-17.3.2024. <br>Stefan Brokvist, drs. Zacharias Holmkvist, dbl bass. Mathias Sandberg, guit and Joonas Rintala, sax."},
+ note:"Recorded live at <b>Midas Studios</b>, Replot 16.–17.3.2024. <br>Stefan Brokvist, drs. Zacharias Holmkvist, dbl bass. Mathias Sandberg, guit and Joonas Rintala, sax."},
 
  {artist:"Ina Forsman",
  title:"All There Is",
@@ -199,7 +212,7 @@ const WORK=[
  playlist:"",
  img:"images/ina_forsman_-_all_there_is.jpeg",
  embed:"https://open.spotify.com/embed/album/701gnLhzwvYSYwmJmei5nW?utm_source=generator&si=9c4269010b074ec3",
- note:"Produced by my old friend <b>Michael Bleu</b> in his true old-school style. It was tracked over a few rainy afternoons at his studio in <b>Helsinki</b> 7.-8.8.2021."},
+ note:"Produced by my old friend <b>Michael Bleu</b> in his true old-school style. It was tracked over a few rainy afternoons at his studio in <b>Helsinki</b> 7.–8.8.2021."},
 
  {artist:"Pepe Deluxé",
  title:"22nd Century Dandy",
@@ -208,7 +221,7 @@ const WORK=[
  img:"images/pepe_deluxe_-_phantom_cabinet_vol_1.jpeg",
  embed:"https://open.spotify.com/embed/track/1M2rhpEyhSaIok4Ho9hJqn?utm_source=generator&si=37473d1aa1d34db0",
  embedH:100,
- note:"I've always been a huge fan of Pepe Deluxé, so it was a real honour to work with them on a few songs. The drums to this and a few other songs were recorded at my old studio <b>Vasklot Ljudservering</b> 27.8.2018."},
+ note:"I’ve always been a huge fan of Pepe Deluxé, so it was a real honour to work with them on a few songs. The drums to this and a few other songs were recorded at my old studio <b>Vasklot Ljudservering</b> 27.8.2018."},
  
  {artist:"Animor",
  title:"Wild Dog",
@@ -218,7 +231,7 @@ const WORK=[
  fav:true,
  embed:"https://open.spotify.com/embed/track/0AyvFtRS84DPOmibQPCysg?utm_source=generator&si=7df52c8341834fea",
  stack:"Animor",
- note:"This track is maybe the one I'm the most proud of. I play more or less every instrument on this track including Philicorda. Really dig the dark vibe and Animor's vocals on this one.<br>Recorded at my old studio <b>Vasklot Ljudservering</b> in September 2018."},
+ note:"This track is maybe the one I’m the most proud of. I play more or less every instrument on this track including Philicorda. Really dig the dark vibe and Animor’s vocals on this one.<br>Recorded at my old studio <b>Vasklot Ljudservering</b> in September 2018."},
  
  {artist:"Opus Symbiosis",
  title:"Fata Morgana",
@@ -227,7 +240,7 @@ const WORK=[
  playlist:"",
  img:"images/opus_symbiosis_-_fata_morgana.jpeg",
  embed:"https://open.spotify.com/embed/album/0UlSaC7GJruNZI7cdAmyik?utm_source=generator&si=00af8d85211245ab",
- note:"I co-produced this with <b>Victor Sågfors</b>, the main guy behind Opus Symbiosis. This was tracked at Midas Studios in 2019. The goal was to recreate some of that <b>80's vibe</b>, so lots of gated reverb and Simmons drums. <b>Tony Levin</b> and <b>Pat Mastelotto</b> feature on this album also.<br><br><b>Emilia Kannasto</b> made the artwork, I designed the layout."
+ note:"I co-produced this with <b>Victor Sågfors</b>, the main guy behind Opus Symbiosis. This was tracked at Midas Studios in 2019. The goal was to recreate some of that <b>80’s vibe</b>, so lots of gated reverb and Simmons drums. <b>Tony Levin</b> and <b>Pat Mastelotto</b> feature on this album also.<br><br><b>Emilia Kannasto</b> made the artwork, I designed the layout."
 },
 
  {artist:"Michael Bleu",
@@ -238,7 +251,7 @@ const WORK=[
  embed:"https://open.spotify.com/embed/track/630uFmtFkSkqcPTSu4XrJ0?utm_source=generator&si=919bd26e594c4860",
  img:"images/michael_bleu_-_voodoo.jpeg",
  stack:"Michael Bleu",
- note:"I think this was recorded at Midas Studios, since I also play grand piano on this track. A nice shuffle in Mikko's trademark retro style."},
+ note:"I think this was recorded at Midas Studios, since I also play grand piano on this track. A nice shuffle in Mikko’s trademark retro style."},
 
  {artist:"Kinaret",
  title:"Hahmo",
@@ -248,7 +261,7 @@ const WORK=[
  img:"images/kinaret_-_hahmo.jpeg",
  embed:"https://open.spotify.com/embed/album/71wRSXTYl2yQkrm5yRnQAQ?utm_source=generator&si=eaa3c9dbac544b17",
  stack:"Kinaret albums",
- note:"This second Kinaret album was my first full production after moving to <b>Midas Studio</b>. We were very inspired by <b>80's sounds</b> on this record, so there are some Simmons drums and drum machines. I think the deposit refund for all the empty bottles almost paid for this record... ;-)"},
+ note:"This second Kinaret album was my first full production after moving to <b>Midas Studio</b>. We were very inspired by <b>80’s sounds</b> on this record, so there are some Simmons drums and drum machines. I think the deposit refund for all the empty bottles almost paid for this record... ;-)"},
 
  {artist:"Tove H",
  title:"EP",
@@ -257,7 +270,7 @@ const WORK=[
  playlist:"",
  img:"images/tove_h_-_ep.jpeg",
  embed:"https://open.spotify.com/embed/track/5W8WN4Sl0HHg4Aq35DTvw9?utm_source=generator&si=acfb0ebe98f448e8",
- note:"I don't know where <b>Tove</b> got the idea to ask me to produce some songs for her coming EP, since I had never done anything electronic before. Long story short, I said Yes! I think we captured a certain vibe with the songs. Tracks 2-4 are my productions. Check out <b>Struggle</> specifically."},
+ note:"I don’t know where <b>Tove</b> got the idea to ask me to produce some songs for her coming EP, since I had never done anything electronic before. Long story short, I said Yes! I think we captured a certain vibe with the songs. Tracks 2-4 are my productions. Check out <b>Struggle</> specifically."},
 
  {artist:"Wentus Blues Band with Duke Robillard",
  title:"Too Much Mustard!",
@@ -267,7 +280,7 @@ const WORK=[
  img:"images/wentus_blues_band_duke_robillard_-_too_much_mustard.jpeg",
  embed:"https://open.spotify.com/embed/album/3qBcJfdrKT98tvXZqcIqsO?utm_source=generator&si=2812da13dc364ae8",
  stack:"Wentus albums",
- note:"We traveled all the way to <b>Rhode Island, USA</b> to record this with Duke. It was one of the most fun sessions I've been on and the whole trip was an adventure. Really happy with this record, and <b>an honour to play with Duke</b>."},
+ note:"We traveled all the way to <b>Rhode Island, USA</b> to record this with Duke. It was one of the most fun sessions I’ve been on and the whole trip was an adventure. Really happy with this record, and <b>an honour to play with Duke</b>."},
 
  {artist:"Michael Bleu feat. Nalia",
  title:"Hidas Biisi",
@@ -289,7 +302,7 @@ const WORK=[
  embed:"https://www.youtube.com/embed/QLkS7aItH7M?si=h5Bwbq7TbR3AWaQG&controls=0",
  embedH:450,
  stack:"Fredrik Furu",
- note:"The title track of Fredrik Furu's album, released in spring 2019. I made the video, and came up with the story together with <b>Fredrik</b>."},
+ note:"The title track of Fredrik Furu’s album, released in spring 2019. I made the video, and came up with the story together with <b>Fredrik</b>."},
 
  {artist:"Wentus Blues Band",
  title:"Yuletide",
@@ -299,7 +312,7 @@ const WORK=[
  img:"images/wentus_blues_band_-_yuletide.jpeg",
  embed:"https://open.spotify.com/embed/album/6LgMsXnvqsNMGEo6sEn2SC?utm_source=generator&si=5834d72cf27d4254",
  stack:"Wentus albums",
- note:"Wentus' christmas album. Recorded at Villa school during one of the warmest summers. Mixed at my old studio <b>Vasklot Ljudservering</b>."},
+ note:"Wentus’ christmas album. Recorded at Villa school during one of the warmest summers. Mixed at my old studio <b>Vasklot Ljudservering</b>."},
 
  {artist:"Animor",
  title:"Somebody Loves You",
@@ -316,7 +329,7 @@ const WORK=[
  playlist:"",img:"images/kepa_harkonen_-_spicy_tales_spacey_tones.jpeg", 
  btnLabel:"",
  embed:"https://open.spotify.com/embed/album/4ViDT7ncsZlHH9oo7BDs2Y?utm_source=generator",
- note:"We had a blast recording this live at <b>Vasklot Ljudservering</b>. Kepa is a great guitar-slinger and we've done some fun gigs together."},
+ note:"We had a blast recording this live at <b>Vasklot Ljudservering</b>. Kepa is a great guitar-slinger and we’ve done some fun gigs together."},
 
  {artist:"Wentus Blues Band",
  title:"Throwback",
@@ -338,7 +351,7 @@ const WORK=[
  fav:true,
  embed:"https://open.spotify.com/embed/track/4X15lOFzjPTIiayfdxd5vL?utm_source=generator&si=43a4d16051a84c18",
  stack:"Michael Bleu",
- note:"Produced by <b>Michael Bleu</b>. Drums recorded at my old studio Vasklot Ljudservering. I'm really happy with the drum sounds on this one."},
+ note:"Produced by <b>Michael Bleu</b>. Drums recorded at my old studio Vasklot Ljudservering. I’m really happy with the drum sounds on this one."},
 
  {artist:"Fredrik Furu",
  title:"Dum dum dum",
@@ -349,7 +362,7 @@ const WORK=[
  btnLabel:"Watch",
  embed:"https://www.youtube.com/embed/AjB3R_LMUfA",
  stack:"Fredrik Furu",
- note:"The first single from Fredrik Furu's album “Det som alla letar efter”. I made the video, with lettering by Sofia Jern and photos by Marcos Engman. The song was written by Fredrik together with Krista Siegfrids, Oskar Nyman and Joel Isaksson."},
+ note:"The first single from Fredrik Furu’s album “Det som alla letar efter”. I made the video, with lettering by Sofia Jern and photos by Marcos Engman. The song was written by Fredrik together with Krista Siegfrids, Oskar Nyman and Joel Isaksson."},
 
  {artist:"Kinaret",
  title:"Himanka",
@@ -360,7 +373,7 @@ const WORK=[
  btnLabel:"",
  embed:"https://open.spotify.com/embed/album/78mB3EwImgkLgXowZAmgwx?utm_source=generator&si=0924be8f10b343f3",
  stack:"Kinaret albums",
- note:"We recorded this at <b>Studio 57</b> in Alaveteli on ABBA's old SSL4000E. I mixed it later at <b>Vasklot Ljudservering</b>."},
+ note:"We recorded this at <b>Studio 57</b> in Alaveteli on ABBA’s old SSL4000E. I mixed it later at <b>Vasklot Ljudservering</b>."},
 
  {artist:"The Napkins",
  title:"Genuine",
@@ -422,7 +435,7 @@ const WORK=[
  btnLabel:"",
  stack:"Wentus albums",
  embed:"https://open.spotify.com/embed/album/4OE3W8TXMmY6rfuze4ljrJ?utm_source=generator",
- note:"This is my first album with Wentus Blues Band after becoming their new drummer. Recorded at Toni Leino's Suprovox studio in Karkkila straight to tape."},
+ note:"This is my first album with Wentus Blues Band after becoming their new drummer. Recorded at Toni Leino’s Suprovox studio in Karkkila straight to tape."},
 
  {artist:"The Heartbeat Band",
  title:"Pills",
@@ -452,7 +465,7 @@ const WORK=[
  btnLabel:"",
  embed:"https://www.youtube.com/embed/yQJcf-sIFbs",
  fav: true,
- note:"Månskensbonden's breakthrough single, written and sung in dialect by <b>Markus Bergfors</b>: growing up by the Kyro river, with nods to Rage Against the Machine and Refused along the way. I made the video and played the drums. Produced by <b>Petter Näse</b>, recorded at <b>Malakta Sound Factory</b> and Sthlm Songs, and mixed by Markus Sjöberg."},
+ note:"Månskensbonden’s breakthrough single, written and sung in dialect by <b>Markus Bergfors</b>: growing up by the Kyro river, with nods to Rage Against the Machine and Refused along the way. I made the video and played the drums. Produced by <b>Petter Näse</b>, recorded at <b>Malakta Sound Factory</b> and Sthlm Songs, and mixed by Markus Sjöberg."},
 
  {artist:"Burn the Witches",
  title:"Burn the Witches",
@@ -485,7 +498,7 @@ const WORK=[
  btnLabel:"",
  embed:"https://open.spotify.com/embed/album/7rkJrslQLYXCmpnZDQU8lw?utm_source=generator",
  stack:"Thoby Loth albums",
- note:"Thoby Loth's second album, released in October 2012. Nine songs, with English titles this time, from “Cauldron of Life” to “The Silver Circle”."},
+ note:"Thoby Loth’s second album, released in October 2012. Nine songs, with English titles this time, from “Cauldron of Life” to “The Silver Circle”."},
 
  {artist:"Stilla",
  title:"Stilla",
@@ -508,7 +521,7 @@ const WORK=[
  btnLabel:"",
  embed:"https://open.spotify.com/embed/album/6ON3xPgRMYAFvlz3uksXPp?utm_source=generator",
  stack:"Thoby Loth albums",
- note:"Thoby Loth's first album, released in February 2009. Prog-folk inspired by Northern mythology and forests, built around <b>Tobias Tåg</b>'s flute and keyboards, with Peter Enroth on guitars and bouzouki, Roger Bäck on bass and me on drums. The same year we released “Live From the Wooden Realms”, recorded in the church ruins of <b>Old Vaasa</b>."},
+ note:"Thoby Loth’s first album, released in February 2009. Prog-folk inspired by Northern mythology and forests, built around <b>Tobias Tåg</b>’s flute and keyboards, with Peter Enroth on guitars and bouzouki, Roger Bäck on bass and me on drums. The same year we released “Live From the Wooden Realms”, recorded in the church ruins of <b>Old Vaasa</b>."},
 
 //  {artist:"Template",
 //  title:"Template",
