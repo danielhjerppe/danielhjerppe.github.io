@@ -27,14 +27,19 @@ Every card is an entry in the `WORK` list near the top of the script in `index.h
 | `roles` | Credits shown on the card. Each role becomes a filter button, so you can add new ones (e.g. `"Mastering"`). |
 | `img` | Path to the cover in `images/`. Leave it empty to show a generated placeholder. |
 | `note` | Text in the details view. HTML like `<b>` and `<br>` works. |
-| `embed` | Player in the details view, e.g. a Spotify, Apple Music or YouTube embed URL. |
-| `embedH` | Optional player height in pixels (the default is 175). |
+| `embed` | Player in the details view: a Spotify, Apple Music, Bandcamp, YouTube or Vimeo embed URL (see Players below). |
+| `embedH` | Optional player height in pixels (the default is 175). Not used for videos. |
 | `playlist` / `btnLabel` | A button that links out, with optional custom text ("Listen to the record!" by default). |
 | `fav` | `true` tilts the card and gives it a glow in the cover's own colour. |
 | `glow` | Optional fixed glow colour for a `fav` card, e.g. `"#3d4bd6"`. |
 | `stack` | Groups cards into a stack (see below). |
 
 The list is shown in the order it's written, newest first.
+
+# Players #
+- **Music** (Spotify, Apple Music, Bandcamp): the details view shows the cover on the left and the player under the note. A tall player, like an album track list, keeps its full height and the text column scrolls.
+- **Videos** (YouTube, Vimeo): the details view switches to a wide layout, with the video full width on top at 16:9 and the text in two columns underneath. It's sized to fit the screen without scrolling.
+- **Bandcamp**: use the `bandcamp.com/EmbeddedPlayer/album=…` URL from Bandcamp's share/embed dialog. Its background and link colours are set to match the light or dark theme automatically, so the colours in the URL don't matter. Bandcamp players aren't sandboxed, because browsers can block their cookies when they are.
 
 # Stacks #
 Cards with the same `stack` name are shown as one slightly messy pile, placed where the newest of them would be. Clicking the pile opens a floating panel with all the cards, and Esc, Close or a click outside puts them back. The stack name is the pile's title.
@@ -50,13 +55,15 @@ Cards with the same `stack` name are shown as one slightly messy pile, placed wh
 - `PAL`: the palette (light and dark versions) used for hover colours, the name in the header, the active filter and stack badges.
 
 # Previewing locally #
-Open `index.html` in a browser. Spotify and YouTube players work best through a local server:
+Run a local server in the project folder:
 
 ```
 python3 -m http.server
 ```
 
-Then go to http://localhost:8000.
+Then go to http://localhost:8000 in Chrome or Safari.
+
+Opening `index.html` straight from the folder mostly works, but YouTube won't play there (it shows "Error 153"). PyCharm's built-in preview can show "Video unavailable" too. Both work fine through the local server and on the live site.
 
 # Tools used #
 * Claude!
