@@ -481,9 +481,9 @@ const WORK=[
  title:"Hela havet stormar",
  year:2012,
  roles:["Drums"],
- playlist:"",
+ playlist:"https://stilla.bandcamp.com/album/hela-havet-stormar",
  img:"images/stilla_-_hela_havet_stormar.jpg", 
- btnLabel:"",
+ btnLabel:"Listen on Bandcamp",
  embed:"https://bandcamp.com/EmbeddedPlayer/album=3228537512/size=large/bgcol=ffffff/linkcol=3d4bd6/artwork=none/tracklist=true/transparent=true/",
  embedH:280,
  stack:"Stilla albums",
@@ -504,9 +504,9 @@ const WORK=[
  title:"Stilla",
  year:2011,
  roles:["Drums","Graphic Design"],
- playlist:"",
+ playlist:"https://stilla.bandcamp.com/album/stilla",
  img:"images/stilla_-_stilla.jpg", 
- btnLabel:"",
+ btnLabel:"Listen on Bandcamp",
  embed:"https://bandcamp.com/EmbeddedPlayer/album=1190632661/size=large/bgcol=ffffff/linkcol=3d4bd6/artwork=none/tracklist=true/transparent=true/",
  embedH:470,
  stack:"Stilla albums",
@@ -701,8 +701,7 @@ function details(i){
   :`<div class="dl"><div class="cover">${cover(w,i)}</div><div class="info">${x}
  ${head}
  ${note}
-${player}
-${btn}</div></div>`;
+${bc?btn+player:player+btn}</div></div>`; /* Bandcamp: link first, so it's in view if Safari blocks the player */
  dlg.showModal();
 }
 grid.onclick=e=>{

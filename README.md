@@ -39,7 +39,7 @@ The list is shown in the order it's written, newest first.
 # Players #
 - **Music** (Spotify, Apple Music, Bandcamp): the details view shows the cover on the left and the player under the note. A tall player, like an album track list, keeps its full height and the text column scrolls.
 - **Videos** (YouTube, Vimeo): the details view switches to a wide layout, with the video full width on top at 16:9 and the text in two columns underneath. It's sized to fit the screen without scrolling.
-- **Bandcamp**: use the `bandcamp.com/EmbeddedPlayer/album=…` URL from Bandcamp's share/embed dialog. Its background and link colours are set to match the light or dark theme automatically, so the colours in the URL don't matter. Bandcamp players aren't sandboxed, because browsers can block their cookies when they are.
+- **Bandcamp**: use the `bandcamp.com/EmbeddedPlayer/album=…` URL from Bandcamp's share/embed dialog. Its background and link colours are set to match the light or dark theme automatically, so the colours in the URL don't matter. Bandcamp players aren't sandboxed, because browsers can block their cookies when they are. Safari's tracking prevention can still block the player on the live site (it works on a local server), so give Bandcamp cards a `playlist` link to the album page as a backup. For Bandcamp cards the button is shown above the player.
 
 # Stacks #
 Cards with the same `stack` name are shown as one slightly messy pile, placed where the newest of them would be. Clicking the pile opens a floating panel with all the cards, and Esc, Close or a click outside puts them back. The stack name is the pile's title.
