@@ -11,13 +11,15 @@
 <style>
 :root{--bg:#f6f6f4;--ink:#1a1a1a;--mute:#74746f;--line:#dcdcd7;--accent:#3d4bd6;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121213;--ink:#ececea;--mute:#8e8e89;--line:#2a2a2c;--accent:#8c96ff}}
-:root[data-theme="dark"]{--bg:#121213;--ink:#ececea;--mute:#8e8e89;--line:#2a2a2c;--accent:#8c96ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--grain:.07;--bg:#121213;--ink:#ececea;--mute:#8e8e89;--line:#2a2a2c;--accent:#8c96ff}}
+:root[data-theme="dark"]{--grain:.07;--bg:#121213;--ink:#ececea;--mute:#8e8e89;--line:#2a2a2c;--accent:#8c96ff}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"DM Sans",Helvetica,Arial,sans-serif;font-weight:400;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* Fine grain; it belongs to the page, so it scrolls with the content */
+body{position:relative;min-height:100vh}
+body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--grain,.095);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 /* Typography: real kerning and ligatures, no faked bold/italic, balanced headings, no lone last words */
 html{text-rendering:optimizeLegibility;font-kerning:normal;font-synthesis:none}
 .lead,.note,.t,.a,.bar h2,h1{font-variant-ligatures:common-ligatures contextual;font-variant-numeric:oldstyle-nums proportional-nums}
