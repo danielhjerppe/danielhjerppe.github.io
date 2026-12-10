@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{--frost:56%;--lava:.5;--shine:.4;--rim:.7;--bg:#f8f8f8;--ink:#111;--mute:#62625f;--line:#d6d6d3;--accent:#3d4bd6;--sheet-l:.83;--sheet-c:.12;--amb-l:.91;--amb-c:.055;
+:root{--frost:56%;--shine:.4;--rim:.7;--bg:#f8f8f8;--ink:#111;--mute:#62625f;--line:#d6d6d3;--accent:#3d4bd6;--sheet-l:.83;--sheet-c:.12;--amb-l:.91;--amb-c:.055;
 --p0:#3d4bd6;--p1:#b5543c;--p2:#4f7a5a;--p3:#8a5a86;--p4:#a06f14;
 --sq:.8;--pad:clamp(18px,3vw,48px);--ease:cubic-bezier(.2,.8,.2,1);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--grain:.07;--frost:62%;--lava:.55;--shine:.06;--rim:.16;--bg:#0d0d0e;--ink:#f1f1ef;--mute:#a09f9a;--line:#303033;--accent:#8c96ff;--sheet-l:.28;--sheet-c:.065;--amb-l:.2;--amb-c:.04;--p0:#8c96ff;--p1:#e08a6f;--p2:#8fbf97;--p3:#c79bc2;--p4:#e0b85c}}
-:root[data-theme="dark"]{--grain:.07;--frost:62%;--lava:.55;--shine:.06;--rim:.16;--bg:#0d0d0e;--ink:#f1f1ef;--mute:#a09f9a;--line:#303033;--accent:#8c96ff;--sheet-l:.28;--sheet-c:.065;--amb-l:.2;--amb-c:.04;--p0:#8c96ff;--p1:#e08a6f;--p2:#8fbf97;--p3:#c79bc2;--p4:#e0b85c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--grain:.07;--frost:62%;--shine:.06;--rim:.16;--bg:#0d0d0e;--ink:#f1f1ef;--mute:#a09f9a;--line:#303033;--accent:#8c96ff;--sheet-l:.28;--sheet-c:.065;--amb-l:.2;--amb-c:.04;--p0:#8c96ff;--p1:#e08a6f;--p2:#8fbf97;--p3:#c79bc2;--p4:#e0b85c}}
+:root[data-theme="dark"]{--grain:.07;--frost:62%;--shine:.06;--rim:.16;--bg:#0d0d0e;--ink:#f1f1ef;--mute:#a09f9a;--line:#303033;--accent:#8c96ff;--sheet-l:.28;--sheet-c:.065;--amb-l:.2;--amb-c:.04;--p0:#8c96ff;--p1:#e08a6f;--p2:#8fbf97;--p3:#c79bc2;--p4:#e0b85c}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);text-rendering:optimizeLegibility;font-kerning:normal;font-synthesis:none;-webkit-text-size-adjust:100%}
 html:has(#dlg[open]){overflow:hidden}
 *{box-sizing:border-box;margin:0}
@@ -110,20 +110,22 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);overflow:auto;ma
 dialog::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .x{font:inherit;font-size:21px;background:none;color:var(--ink);border:0;cursor:pointer;padding:6px}
 .x:hover{font-style:italic}
-/* Stack panel: frosted glass with a slow lava lamp glowing behind it */
+/* Stack panel: frosted glass, with the title underlined by hand in the colours of its covers */
 #stk{width:min(94vw,calc(var(--cols)*290px + (var(--cols) - 1)*28px + 88px));max-height:none;--mute:color-mix(in srgb,var(--ink) 74%,transparent);overflow:visible;background:none}
 #stk:focus{outline:none}
 #stk::backdrop{background:color-mix(in srgb,var(--bg) 45%,rgba(0,0,0,.3));animation:fade .3s ease}
 @keyframes fade{from{opacity:0}}
 #stk .surf{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:6px;background:color-mix(in srgb,var(--bg) var(--frost),transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 0 0 1px rgba(0,0,0,.12),0 40px 90px -24px rgba(0,0,0,.55)}
-#stk .surf canvas{position:absolute;inset:-16px;width:calc(100% + 32px);height:calc(100% + 32px);filter:blur(9px)}
 #stk .surf::before{content:"";position:absolute;inset:0;z-index:2;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,var(--rim));background:linear-gradient(115deg,rgba(255,255,255,var(--shine)),transparent 34%,transparent 62%,rgba(255,255,255,calc(var(--shine)*.5)) 80%,transparent 92%)}
 #stk .surf::after{z-index:1}
-.sp{position:relative;padding:clamp(22px,3vw,44px);max-height:92vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.sp{position:relative;z-index:0;padding:clamp(22px,3vw,44px);max-height:92vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .sp.anim{overflow:visible}
 .sp .x{position:absolute;top:16px;right:20px;z-index:2}
 .sp>.sh{margin:0 80px 28px 0}
-.sh .t{font-size:clamp(44px,5.4vw,84px);line-height:.88;letter-spacing:-.03em}
+.sh{--fs:clamp(44px,5.4vw,84px)}
+.sh .t{font-size:var(--fs);line-height:.88;letter-spacing:-.03em}
+.ul{position:relative;z-index:-1;display:block;height:.3em;margin:.05em 0 .14em;font-size:var(--fs);line-height:1;pointer-events:none}
+.ul svg{position:absolute;left:0;top:0;height:100%;overflow:visible}
 .sgrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:36px 28px}
 .sgrid .t{font-size:clamp(26px,2.3vw,34px)}
 
@@ -700,9 +702,9 @@ const box=el=>el.getBoundingClientRect(),mid=r=>[r.left+r.width/2,r.top+r.height
 function openStack(s){
  const g=groups[s],p=pileOf(s),a=about(g),c=Math.min(g.length,3);
  stk.style.setProperty("--cols",c);stk.style.setProperty("--cols-s",Math.min(c,2));stk.dataset.stack=s;
- stk.innerHTML=`<div class="surf"><canvas aria-hidden="true"></canvas></div><div class="sp"><button class="x" aria-label="Close">Close</button>
- <div class="sh"><div class="t">${esc(s)}</div><div class="a">${esc(a.artist)}, ${a.years}</div></div><div class="sgrid">${g.map(o=>card(o)).join("")}</div></div>`;
- glow(stk);stk.showModal();stk.tabIndex=-1;stk.focus();lava(g);
+ stk.innerHTML=`<div class="surf"></div><div class="sp"><button class="x" aria-label="Close">Close</button>
+ <div class="sh"><div class="t">${esc(s)}</div><span class="ul" aria-hidden="true"></span><div class="a">${esc(a.artist)}, ${a.years}</div></div><div class="sgrid">${g.map(o=>card(o)).join("")}</div></div>`;
+ glow(stk);stk.showModal();stk.tabIndex=-1;stk.focus();underline(g);
  if(calm.matches)return;
  const pr=box(p.querySelector(".pile")),sp=stk.querySelector(".sp"),items=[...stk.querySelectorAll(".item")];
  p.classList.add("away");sp.classList.add("anim");setTimeout(()=>sp.classList.remove("anim"),600+items.length*40);
@@ -725,47 +727,39 @@ function closeStack(){
   go(cv,[{transform:"none"},{transform:onPile(pr,box(cv),k)}],(items.length-1-k)*30,"forwards")});
  setTimeout(()=>stk.close(),480+items.length*30);
 }
-/* Lava lamp behind the glass. Wax lies in a pool at the bottom; blobs swell out of it, pull loose with a stretched neck, rise, linger at the
-   top and sink back. Colours come from the stack's covers. Drawn on a tiny canvas and scaled up, so it's soft and costs next to nothing.
-   LAMP: seconds for a blob's whole trip */
-const LAMP=200;
-const hue2rgb=(h,s,l)=>[0,8,4].map(n=>{const k=(n+h/30)%12;return 255*(l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1)))});
-async function lava(g){
- const cv=stk.querySelector("canvas"),cx=cv.getContext("2d"),dark=now()=="dark",r=cv.getBoundingClientRect(),
-  W=cv.width=96,H=cv.height=Math.max(24,Math.round(96*r.height/r.width)),im=cx.createImageData(W,H),px=im.data;
- const got=await Promise.all(g.map(o=>o.w.img?artColor(o.w.img):null));
- const hues=got.flatMap((c,i)=>{const m=c?.match(/[\d.]+/g)?.map(Number),h0=m&&m[1]>20?m[0]:[232,14,160,310,40][i%5], /* grey covers borrow a palette hue */
-  h=h0>34&&h0<105?(dark?30:44):h0;return [h,(h+(h>24&&h<105?-58:42)+360)%360]}); /* yellows go amber and pair with coral: their other neighbour is a swampy green */
- /* three waxes at most: the covers' own hues first, then their companions */
- const wax=[...hues.filter((_,i)=>i%2==0),...hues.filter((_,i)=>i%2)].slice(0,3).map(h=>hue2rgb(h,dark?.6:.8,dark?.44:.72));
- const N=6,top=H/W,k=Math.sqrt(Math.max(.55,Math.min(1.5,top))),start=Math.random(),order=[0,3,1,4,2,5];
- const blobs=order.map((n,i)=>({c:wax[i%wax.length],x:(n+.5+(Math.random()-.5)*.5)/N,r:k*[.125,.07,.1,.055,.085,.065][i],
-  o:start+i/N,d:LAMP*(.85+Math.random()*.4),q:Math.random()*6.28}));
- const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*x*(x*(x*6-15)+10)},
-  lift=p=>{p-=Math.floor(p);return p<.5?ease((p-.06)/.4):1-ease((p-.56)/.4)}, /* 0 in the pool, 1 at the top, with a rest at both ends */
-  alpha=255*parseFloat(getComputedStyle(root).getPropertyValue("--lava")),t0=performance.now();let last=-99;
- function frame(t){
-  if(!cv.isConnected)return;
-  if((!dlg.open||last<0)&&t-last>30){last=t; /* rests while an album covers it */
-   const s=(t-t0)/1000,sway=s*100/LAMP,fade=calm.matches?1:Math.min(1,s/2.5),balls=[]; /* sway: slow clock for the sideways drift and the pool's waves */
-   for(const b of blobs){
-    const p=b.o+s/b.d,y=h=>top*(1.04-.95*h),h=lift(p),v=Math.min(1,Math.abs(lift(p+.01)-lift(p-.01))/.085), /* v: how fast it's moving, 0 to 1 */
-     x=b.x+.025*Math.sin(sway*.11+b.q),squash=.2*ease((h-.9)/.1);
-    const own=ease(h/.6),c=b.c.map((n,i)=>wax[0][i]+(n-wax[0][i])*own); /* pool-coloured at first, its own colour further up */
-    balls.push([x,y(h),b.r,1+.16*v-squash,1/(1+.34*v)+squash,c]); /* long while travelling, flatter when it rests at the top */
-    const g=lift(p-.028);balls.push([x+.012*Math.sin(sway*.17+b.q),y(g),b.r*(.5+.12*v),1.1,.78,c])} /* the tail it drags along */
-   for(let j=0,n=0;j<H;j++)for(let i=0;i<W;i++,n+=4){
-    const u=(i+.5)/W,w=(j+.5)/W;
-    /* the pool, with a slowly heaving surface, and a thin layer of wax at the top */
-    const low=top-w+.004,lo=(.085+.018*Math.sin(u*7+sway*.13)+.012*Math.sin(u*13-sway*.09))*k/low,hi=(.026+.01*Math.sin(u*6-sway*.1))*k/(w+.004);
-    let e=Math.min(30,lo*lo*lo*lo),f=e,z=e+1e-6,R=wax[0][0]*z,G=wax[0][1]*z,B=wax[0][2]*z;
-    e=Math.min(30,hi*hi*hi*hi);f+=e;z+=e;const c1=wax[wax.length-1];R+=c1[0]*e;G+=c1[1]*e;B+=c1[2]*e;
-    for(const [x,y,r,sx,sy,c] of balls){const dx=(u-x)*sx,dy=(w-y)*sy,q=r*r/(dx*dx+dy*dy+.0004);e=Math.min(30,q*q);f+=e;z+=e;R+=c[0]*e;G+=c[1]*e;B+=c[2]*e}
-    const a=ease((f-.55)/1.1),glow=.78+.22*w/top; /* lit from below */
-    px[n]=R/z;px[n+1]=G/z;px[n+2]=B/z;px[n+3]=alpha*fade*a*glow}
-   cx.putImageData(im,0,0)}
-  if(!calm.matches)requestAnimationFrame(frame)}
- requestAnimationFrame(frame);
+/* The strongest colours in a cover: pixels are sorted into twelve hues, and the two or three heaviest win */
+const palCache={};
+function coverColors(src){return palCache[src]??=new Promise(res=>{const im=new Image();im.onerror=()=>res([]);im.onload=()=>{try{
+ const n=32,c=document.createElement("canvas");c.width=c.height=n;const x=c.getContext("2d");x.drawImage(im,0,0,n,n);
+ const d=x.getImageData(0,0,n,n).data,bins=Array.from({length:12},()=>[0,0,0,0]);let sum=0;
+ for(let i=0;i<d.length;i+=4){const [r,g,b]=[d[i],d[i+1],d[i+2]],mx=Math.max(r,g,b),mn=Math.min(r,g,b),e=mx-mn;if(e<30)continue;
+  const h=(mx==r?(g-b)/e+6:mx==g?(b-r)/e+2:(r-g)/e+4)%6,w=(e/mx)**2*mx/255,o=bins[Math.floor(h*2)];o[0]+=r*w;o[1]+=g*w;o[2]+=b*w;o[3]+=w;sum+=w}
+ res(sum<6?[]:bins.filter(o=>o[3]>sum*.1).sort((a,b)=>b[3]-a[3]).slice(0,3).map(o=>vivid(o[0]/o[3],o[1]/o[3],o[2]/o[3])))}catch(e){res([])}};im.src=src})}
+function vivid(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),e=mx-mn;
+ const h=e?(mx==r?(g-b)/e+6:mx==g?(b-r)/e+2:(r-g)/e+4)%6*60:0;return `hsl(${Math.round(h)} ${h>35&&h<75?88:74}% ${h>35&&h<75?56:62}%)`}
+
+/* Hand-drawn underline: one ragged stroke out and a shorter one back, drawn anew each time a stack opens */
+const R=(a,b)=>a+Math.random()*(b-a);
+function rag(x0,x1,y0,y1,w){ /* a dry brush stroke from x0,y0 to x1,y1, w thick at its heaviest */
+ const n=Math.round(Math.abs(x1-x0)/(w*.55)),a=R(0,6),b=R(.6,1.1),top=[],bot=[];
+ for(let i=0;i<=n;i++){const t=i/n,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t+Math.sin(a+t*6*b)*w*.28,
+   h=w*.5*Math.min(1,.45+t*7)*(1-.62*t**2.2); /* quick start, thins out towards the end */
+  top.push([x+R(-.2,.2)*w,y-h*R(.6,1.3)]);bot.unshift([x+R(-.2,.2)*w,y+h*R(.6,1.3)])}
+ return "M"+[...top,...bot].map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")+"Z"}
+async function underline(g){
+ const el=stk.querySelector(".ul"),q=document.createRange();q.selectNodeContents(stk.querySelector(".sh .t"));
+ const got=await Promise.all(g.map(x=>x.w.img?coverColors(x.w.img):[]));await document.fonts.ready;
+ if(!el.isConnected)return;
+ const F=parseFloat(getComputedStyle(el).fontSize),W=[...q.getClientRects()].pop().width,H=F*.3,hue=c=>+c.match(/\d+/)[0];
+ /* sorted like a rainbow, near-identical hues dropped. Grey covers borrow from the site palette */
+ let cols=got.flat().sort((a,b)=>hue(a)-hue(b)).filter((c,i,l)=>!i||hue(c)-hue(l[i-1])>9);
+ if(cols.length<2)cols.push(...PAL[now()].slice(0,3));
+ const m=cols.length,stops=cols.map((c,i)=>[.3,.7].map(k=>`<stop offset="${((i+k)/m).toFixed(3)}" stop-color="${c}"/>`).join("")).join("");
+ const draw=(d,k)=>`<svg width="${W}" height="${H}"><linearGradient id="ul${k}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0">${stops}</linearGradient><path d="${d}" fill="url(#ul${k})"/></svg>`;
+ const e=W*R(.99,1.05),b=W*R(.28,.45);
+ el.innerHTML=draw(rag(-F*.04,e,H*.36,H*R(.1,.24),F*.105),0)+draw(rag(e*R(.93,.97),b,H*R(.5,.58),H*R(.78,.9),F*.07),1);
+ if(calm.matches)return;
+ [...el.children].forEach((v,k)=>v.animate([{clipPath:k?"inset(-50% -10% -50% 110%)":"inset(-50% 110% -50% -10%)"},{clipPath:"inset(-50% -10% -50% -10%)"}],{duration:k?320:480,delay:k?760:320,easing:"cubic-bezier(.5,0,.3,1)",fill:"backwards"}));
 }
 stk.addEventListener("cancel",e=>{e.preventDefault();closeStack()}); /* Esc */
 stk.addEventListener("close",()=>{const p=pileOf(stk.dataset.stack);

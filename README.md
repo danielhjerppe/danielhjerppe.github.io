@@ -56,7 +56,7 @@ Cards with the same `stack` name are shown as one slightly messy pile, placed wh
 - The cards don't need to be next to each other in the list.
 - A card can only be in one stack.
 - Filters apply inside stacks. If only one card of a stack matches a filter, it shows as a normal card.
-- A slow lava lamp glows behind the glass, in colours taken from the stack's covers. Blobs swell out of a pool at the bottom, rise, linger at the top and sink back. `LAMP` is how many seconds that trip takes, `--lava` how strong the colours are and `--frost` how solid the glass is.
+- The title has a hand-drawn underline in colours picked from the stack's covers, sorted like a rainbow and drawn anew on each opening (`underline` and `rag` in the script). `--frost` sets how solid the glass is.
 - The count badge gets a random colour from the site palette on each load.
 
 # Other settings #
