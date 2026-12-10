@@ -51,11 +51,12 @@ A card opens into a full-screen view in a colour picked from its cover. The stre
 - **Bandcamp**: use the `bandcamp.com/EmbeddedPlayer/album=…` URL from Bandcamp's share/embed dialog. Its background and link colours are set to match the light or dark theme automatically, so the colours in the URL don't matter. Bandcamp players aren't sandboxed, because browsers can block their cookies when they are. Safari's tracking prevention can still block the player on the live site (it works on a local server), so give Bandcamp cards a `playlist` link to the album page as a backup. For Bandcamp cards the button is shown above the player.
 
 # Stacks #
-Cards with the same `stack` name are shown as one slightly messy pile, placed where the newest of them would be. Clicking the pile opens a floating panel with all the cards, and Esc, Close or a click outside puts them back. The stack name is the pile's title.
+Cards with the same `stack` name are shown as one slightly messy pile, placed where the newest of them would be. Clicking the pile opens a frosted glass panel with all the cards, and Esc, Close or a click outside puts them back. The stack name is the pile's title.
 
 - The cards don't need to be next to each other in the list.
 - A card can only be in one stack.
 - Filters apply inside stacks. If only one card of a stack matches a filter, it shows as a normal card.
+- A slow lava lamp glows behind the glass, in colours taken from the stack's covers. Blobs swell out of a pool at the bottom, rise, linger at the top and sink back. `LAMP` is how many seconds that trip takes, `--lava` how strong the colours are and `--frost` how solid the glass is.
 - The count badge gets a random colour from the site palette on each load.
 
 # Other settings #
