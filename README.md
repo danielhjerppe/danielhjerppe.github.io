@@ -7,7 +7,7 @@ The whole site is a single `index.html` with no build step. Cover art and photos
 
 # The design #
 - **Type**: everything is set in EB Garamond. Headings are squeezed to 80% width (`--sq` in the CSS), like Apple's 90s Garamond.
-- **The big name** always fills the full width. Letters widen and take on colour under the pointer (or a finger) while the others squeeze, and a wave runs through it on load. `STRETCH` sets how wide a letter gets and `REACH` how many letters join in.
+- **The big name** always fills the full width. Letters widen and take on colour under the pointer (or a finger) while the others squeeze, and on load a wave runs through it, rests at a random letter, and moves on when you scroll or click. `WAVE` is how many seconds the whole run takes. `STRETCH` sets how wide a letter gets and `REACH` how many letters join in.
 - **Page colour**: the page is tinted by the cover under the pointer, or the one mid-screen on touch screens, and by the letters of the big name. The strength is set with `--amb-l` (lightness) and `--amb-c` (colourfulness), separately for light and dark.
 - **The signature** in the top bar is my own lettering, traced to SVG. It writes itself when the big name scrolls out of view. The strokes in its `<mask>` set the writing order and timing.
 - **The grid** repeats a seven-card pattern of large and small covers, so a card's size depends on its place in the list.

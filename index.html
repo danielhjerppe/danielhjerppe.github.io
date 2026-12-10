@@ -788,7 +788,9 @@ const nameEl=document.getElementById("name");
 const L=[..."DanielHjerppe"].map((ch,i)=>{const el=document.createElement("span");el.textContent=ch;nameEl.append(el);
  return {ch,el,row:i<6?0:1,w:.5,hue:`var(--p${i%5})`,m:1,v:0,c:0,mix:0}}); /* w: natural width, m: current stretch, v: its speed, c: resting centre */
 let nameW=0,nameF=0,rows=1,px=null,py=0,raf=0,lastT=0,lit=-1;
-let sweep=-.12,amp=1,stopping=false,quiet=0; /* sweep: where the opening wave is, 0 to 1 across the name; amp: its strength, which fades out when stopped */
+/* The opening wave. sweep: where it is, 0 to 1 across the name (null once it's over); stop: where it comes to rest, a random letter on each load;
+   held: resting there until a scroll or click sends it on; pace: eases it off again */
+let sweep=-.12,stop=null,held=false,pace=1;
 function nameSize(){
  const cx=document.createElement("canvas").getContext("2d");cx.font='400 200px "EB Garamond"';
  L.forEach(l=>l.w=cx.measureText(l.ch).width/200-.012);
@@ -811,11 +813,14 @@ function nameDraw(rest){
 }
 function nameStep(t){
  const dt=Math.min(.02,(t-lastT)/1000||.016);lastT=t;let busy=false;
- if(sweep!=null){sweep+=dt*1.24/WAVE;if(stopping)amp=Math.max(0,amp-dt/1.1);px=sweep*nameW;if(sweep>1.12||!amp){sweep=null;px=null}busy=true}
- const size=STRETCH*(sweep==null?1:amp*amp*(3-2*amp));
+ if(sweep!=null&&!held){
+  stop??=Math.min(.97,Math.max(.03,L[Math.floor(Math.random()*L.length)].c/nameW+(Math.random()-.5)*.03));
+  pace+=(1-pace)*dt*1.6;sweep+=dt*1.24/WAVE*pace*Math.min(1,(stop-sweep)/.12);busy=true;
+  if(stop-sweep<.002)held=true;else if(sweep>1.12)sweep=null}
+ const wave=px==null&&sweep!=null,at=wave?sweep*nameW:px;
  const reach=REACH*nameW/(rows==1?13:6.5);
  L.forEach(l=>{
-  const near=px!=null&&(rows==1||sweep!=null||l.row==(py>nameF*.78?1:0)),goal=near?1+size*Math.exp(-(((px-l.c)/reach)**2)):1;
+  const near=at!=null&&(rows==1||wave||l.row==(py>nameF*.78?1:0)),goal=near?1+STRETCH*Math.exp(-(((at-l.c)/reach)**2)):1;
   l.v+=((goal-l.m)*190-l.v*17)*dt;l.m=Math.max(.2,l.m+l.v*dt); /* a loose spring, so it overshoots a little */
   if(Math.abs(goal-l.m)>.004||Math.abs(l.v)>.02)busy=true;
   const mix=Math.round(Math.min(1,Math.max(0,(l.m-1.15)/1.6))*100);
@@ -823,12 +828,16 @@ function nameStep(t){
  nameDraw();raf=busy?requestAnimationFrame(nameStep):0;
 }
 const nameWake=()=>{if(!raf&&!calm.matches){lastT=performance.now();raf=requestAnimationFrame(nameStep)}};
-const nameOver=e=>{if(sweep!=null||e.timeStamp<quiet)return; /* the wave plays undisturbed until it ends or is clicked */
+const nameOver=e=>{if(sweep!=null&&!held)return; /* a moving wave plays undisturbed */
  const b=nameEl.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;nameWake();
  const r=py>nameF*.78?1:0;let n=0;L.forEach((l,i)=>{if((rows==1||l.row==r)&&(rows==2&&L[n].row!=r||Math.abs(px-l.c)<Math.abs(px-L[n].c)))n=i});
  if(n!=lit){lit=n;tintTo(PAL[now()][n%5])}}; /* the page follows the letter's colour */
-const nameOut=()=>{if(sweep!=null)return;px=null;lit=-1;nameWake();tintTo(null)};
-nameEl.addEventListener("pointerdown",e=>{if(sweep==null)return nameOver(e);stopping=true;quiet=e.timeStamp+1700}); /* a click lets the wave die down */
+const nameOut=()=>{px=null;nameWake();if(lit>=0){lit=-1;tintTo(null)}};
+nameEl.addEventListener("pointerdown",e=>{if(sweep==null)nameOver(e)});
+/* Scrolling, or a click anywhere, sends a resting wave on. A click on the letters brings a moving one to rest */
+const waveOn=()=>{if(sweep==null)return;stop=Infinity;if(held){held=false;pace=0;nameOut()}nameWake()};
+addEventListener("scroll",waveOn,{passive:true});
+addEventListener("pointerdown",e=>{if(sweep!=null&&!held&&nameEl.contains(e.target)&&sweep<.85)stop=sweep+.12;else waveOn()});
 nameEl.addEventListener("pointermove",nameOver); /* touch: press or slide sideways */
 ["pointerleave","pointercancel"].forEach(t=>nameEl.addEventListener(t,nameOut));
 nameEl.addEventListener("pointerup",e=>{if(e.pointerType!="mouse")nameOut()});
