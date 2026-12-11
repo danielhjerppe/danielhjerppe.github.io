@@ -60,6 +60,7 @@ Cards with the same `stack` name are shown as one slightly messy pile, placed wh
 - The count badge gets a random colour from the site palette on each load.
 
 # Other settings #
+- Covers look like record sleeves, and their finish follows the `embed`: cards with a music player are slightly worn, cards with a video have only the shadow, and cards without a player have a light sheen. In the CSS, `--wear` sets how worn they look (0 turns it off) and `--sleeve` is the shadow. The wear is one texture, `images/wear.webp`, turned or flipped for each album.
 - `PORTRAIT`: path to the profile photo.
 - `MAIL_USER` / `MAIL_DOMAIN`: the contact email, split in two so it isn't written out in the page source.
 - `PAL`: the palette (light and dark versions) used for hover colours, the signature, the active filter, stack badges and the page tint from the big name. The same colours are also in the CSS as `--p0` to `--p4` (for the letters and the role links in the intro), so change both.

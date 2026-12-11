@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{--frost:56%;--shine:.4;--rim:.7;--bg:#f8f8f8;--ink:#111;--mute:#62625f;--line:#d6d6d3;--accent:#3d4bd6;--sheet-l:.83;--sheet-c:.12;--amb-l:.91;--amb-c:.055;
+:root{--wear:.28;--sleeve:3px 4px 5px rgba(0,0,0,.28),12px 20px 32px -12px rgba(0,0,0,.45);--frost:56%;--shine:.4;--rim:.7;--bg:#f8f8f8;--ink:#111;--mute:#62625f;--line:#d6d6d3;--accent:#3d4bd6;--sheet-l:.83;--sheet-c:.12;--amb-l:.91;--amb-c:.055;
 --p0:#3d4bd6;--p1:#b5543c;--p2:#4f7a5a;--p3:#8a5a86;--p4:#a06f14;
 --sq:.8;--pad:clamp(18px,3vw,48px);--ease:cubic-bezier(.2,.8,.2,1);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--grain:.07;--frost:62%;--shine:.06;--rim:.16;--bg:#0d0d0e;--ink:#f1f1ef;--mute:#a09f9a;--line:#303033;--accent:#8c96ff;--sheet-l:.28;--sheet-c:.065;--amb-l:.2;--amb-c:.04;--p0:#8c96ff;--p1:#e08a6f;--p2:#8fbf97;--p3:#c79bc2;--p4:#e0b85c}}
-:root[data-theme="dark"]{--grain:.07;--frost:62%;--shine:.06;--rim:.16;--bg:#0d0d0e;--ink:#f1f1ef;--mute:#a09f9a;--line:#303033;--accent:#8c96ff;--sheet-l:.28;--sheet-c:.065;--amb-l:.2;--amb-c:.04;--p0:#8c96ff;--p1:#e08a6f;--p2:#8fbf97;--p3:#c79bc2;--p4:#e0b85c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--grain:.07;--wear:.23;--sleeve:3px 4px 6px rgba(0,0,0,.6),12px 20px 34px -10px rgba(0,0,0,.85);--frost:62%;--shine:.06;--rim:.16;--bg:#0d0d0e;--ink:#f1f1ef;--mute:#a09f9a;--line:#303033;--accent:#8c96ff;--sheet-l:.28;--sheet-c:.065;--amb-l:.2;--amb-c:.04;--p0:#8c96ff;--p1:#e08a6f;--p2:#8fbf97;--p3:#c79bc2;--p4:#e0b85c}}
+:root[data-theme="dark"]{--grain:.07;--wear:.23;--sleeve:3px 4px 6px rgba(0,0,0,.6),12px 20px 34px -10px rgba(0,0,0,.85);--frost:62%;--shine:.06;--rim:.16;--bg:#0d0d0e;--ink:#f1f1ef;--mute:#a09f9a;--line:#303033;--accent:#8c96ff;--sheet-l:.28;--sheet-c:.065;--amb-l:.2;--amb-c:.04;--p0:#8c96ff;--p1:#e08a6f;--p2:#8fbf97;--p3:#c79bc2;--p4:#e0b85c}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);text-rendering:optimizeLegibility;font-kerning:normal;font-synthesis:none;-webkit-text-size-adjust:100%}
 html:has(#dlg[open]){overflow:hidden}
 *{box-sizing:border-box;margin:0}
@@ -86,7 +86,14 @@ h1{font-weight:400;font-size:19vw;line-height:1}
 .grid>.item:nth-child(7n+6){grid-column:1/5;align-self:end}
 .grid>.item:nth-child(7n){grid-column:6/13}
 .item{all:unset;position:relative;display:block;align-self:start;width:100%;min-width:0;text-align:left;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-.cover{aspect-ratio:1;overflow:hidden;background:var(--line)}
+/* Covers as record sleeves, lit from the top left. --sleeve is the shadow.
+   Albums with a player are slightly worn (--wear sets how much), videos have only the shadow, the rest a light sheen */
+.cover{position:relative;aspect-ratio:1;overflow:hidden;background:var(--line);border-radius:2px;box-shadow:var(--sleeve)}
+.cover::before,.cover::after{content:"";position:absolute;inset:0;pointer-events:none}
+.cover::before{z-index:1;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset -1px -1px 1px rgba(0,0,0,.28); /* bevelled rim, sheen */
+background:linear-gradient(128deg,rgba(255,255,255,.15),transparent 34%,transparent 62%,rgba(0,0,0,.16))}
+.cover.worn::after{background:url(images/wear.webp) 0 0/100% 100%;opacity:var(--wear);transform:var(--w,none)}
+.cover.plain::before{content:none}
 .cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}
 .meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-top:16px;align-items:baseline}
 .t{font-size:clamp(27px,2.7vw,46px);line-height:.95;letter-spacing:-.02em;overflow-wrap:break-word}
@@ -96,12 +103,12 @@ h1{font-weight:400;font-size:19vw;line-height:1}
 .roles{display:block;margin-top:2px}
 .roles span{white-space:nowrap}
 .roles span:not(:last-child)::after{content:","}
-.item.fav .cover{--glow:var(--accent);box-shadow:0 0 24px -6px var(--glow);animation:glow 3s ease-in-out infinite;transform:rotate(-3deg)}
-@keyframes glow{50%{box-shadow:0 0 52px 0 var(--glow)}}
+.item.fav .cover{--glow:var(--accent);box-shadow:var(--sleeve),0 0 24px -6px var(--glow);animation:glow 3s ease-in-out infinite;transform:rotate(-3deg)}
+@keyframes glow{50%{box-shadow:var(--sleeve),0 0 52px 0 var(--glow)}}
 
 /* Stacks: a messy pile of covers that fans out on hover */
 .pile{position:relative;aspect-ratio:1}
-.pile .cover{position:absolute;inset:0;transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .55s var(--ease);box-shadow:0 1px 2px rgba(0,0,0,.14),0 14px 30px -14px rgba(0,0,0,.5)}
+.pile .cover{position:absolute;inset:0;transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .55s var(--ease)}
 .stack:hover .pile .cover{transform:translate(calc(var(--x)*2.4),calc(var(--y)*2.4)) rotate(calc(var(--r)*2.2))}
 .pile .n{position:absolute;top:-16px;right:-10px;z-index:9;min-width:44px;height:44px;padding:0 10px;border-radius:99px;display:grid;place-items:center;background:var(--badge,var(--ink));color:var(--bg);font-size:27px;line-height:1;font-variant-numeric:lining-nums}
 .stack.away .pile{visibility:hidden}
@@ -136,7 +143,7 @@ dialog::backdrop{background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);b
 @supports (color:oklch(from red l c h)){#dlg.art{background:oklch(from var(--art) var(--sheet-l) min(c,var(--sheet-c)) h)}}
 #dlg .x{position:fixed;top:calc(var(--pad)*.6);right:var(--pad);z-index:3}
 .dl{--cv:min(calc(100dvh - 2*var(--pad)),50vw);min-height:100%;display:grid;grid-template-columns:var(--cv) minmax(0,1fr);gap:clamp(24px,4vw,72px);padding:var(--pad);align-items:center}
-.dl .cover{width:100%}
+.dl .cover{width:100%;--wear:.22}
 .info{display:flex;flex-direction:column;gap:12px;min-width:0;max-height:calc(100dvh - 2*var(--pad));overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;padding:44px 2px 4px 0;max-width:720px}
 .info .t{flex:none;font-size:clamp(52px,7.2vw,132px);line-height:.84;letter-spacing:-.038em;padding-bottom:.08em}
 .info .a,.info .roles{font-size:clamp(20px,1.6vw,25px);margin-top:0}
@@ -626,12 +633,16 @@ function art(i){
  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
 }
 const cover=(w,i)=>w.img?`<img src="${w.img}" alt="${w.title} cover">`:art(i);
+const isVideo=w=>/youtube\.com|youtu\.be|vimeo\.com/.test(w.embed||"");
+/* The finish of a cover: nothing but the shadow for videos, worn for other cards with a player. The wear texture is turned or flipped per album */
+const finish=w=>isVideo(w)?" plain":w.embed?" worn":"";
+const turn=i=>"--w:"+["none","scaleX(-1)","rotate(180deg)","scaleY(-1)","rotate(90deg)","rotate(-90deg)","rotate(90deg) scaleX(-1)"][i%7];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rolesHtml=w=>`<div class="roles">${w.roles.map(r=>`<span>${esc(r)}</span>`).join(" ")}</div>`;
 const grid=document.getElementById("grid"),dlg=document.getElementById("dlg"),fl=document.getElementById("filters");
 let cur="All";
 
-const card=({w,i})=>`<button class="item${w.fav?" fav":""}" data-i="${i}" aria-label="${esc(w.title)} by ${esc(w.artist)}, open details"><div class="cover">${cover(w,i)}</div>
+const card=({w,i})=>`<button class="item${w.fav?" fav":""}" data-i="${i}" aria-label="${esc(w.title)} by ${esc(w.artist)}, open details"><div class="cover${finish(w)}" style="${turn(i)}">${cover(w,i)}</div>
  <div class="meta"><div><div class="t">${esc(w.title)}</div><div class="a">${esc(w.artist)}</div></div><div class="y">${w.year}</div></div>${rolesHtml(w)}</button>`;
 /* Stacks: cards sharing a `stack` name show as one pile that opens into a floating panel.
    TILT is x px, y px, degrees for the top three layers, top first */
@@ -643,7 +654,7 @@ const about=g=>{const ws=g.map(o=>o.w),as=[...new Set(ws.map(w=>w.artist))],ys=w
 function pile(s,g){
  const a=about(g);
  return `<button class="item stack" data-stack="${esc(s)}" aria-haspopup="dialog" aria-label="${esc(s)}, stack of ${g.length}, open"><div class="pile">${g.slice(0,3).map((o,k)=>
-  `<div class="cover" style="--x:${TILT[k][0]}px;--y:${TILT[k][1]}px;--r:${TILT[k][2]}deg;z-index:${3-k}">${cover(o.w,o.i)}</div>`).join("")}<span class="n" data-c="${badgeOf(s)}">${g.length}</span></div>
+  `<div class="cover${finish(o.w)}" style="--x:${TILT[k][0]}px;--y:${TILT[k][1]}px;--r:${TILT[k][2]}deg;z-index:${3-k};${turn(o.i)}">${cover(o.w,o.i)}</div>`).join("")}<span class="n" data-c="${badgeOf(s)}">${g.length}</span></div>
  <div class="meta"><div><div class="t">${esc(s)}</div><div class="a">${esc(a.artist)}</div></div><div class="y">${a.years}</div></div>${rolesHtml(a)}</button>`;
 }
 /* Count badge: a random palette colour per stack (kept across filters, never the same twice in a row) */
@@ -770,7 +781,7 @@ let from=null; /* the cover the sheet opened from, so it can close back into it 
 const clip=r=>`inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px)`;
 function details(i,el){
  from=el?.querySelector(".cover")||null;
- const w=WORK[i],vid=/youtube\.com|youtu\.be|vimeo\.com/.test(w.embed||""); /* videos get a wide layout with the player on top */
+ const w=WORK[i],vid=isVideo(w); /* videos get a wide layout with the player on top */
  const bc=/bandcamp\.com\/EmbeddedPlayer/.test(w.embed||""),src=bc /* Bandcamp players take their colours from the URL: match the theme */
   ?w.embed.replace(/bgcol=\w+/,"bgcol="+(now()=="dark"?"0d0d0e":"f8f8f8")).replace(/linkcol=\w+/,"linkcol="+PAL[now()][0].slice(1)):w.embed;
  /* Bandcamp gets no sandbox, like its own embed code: sandboxed, browsers can block its cookies */
@@ -782,7 +793,7 @@ function details(i,el){
  dlg.classList.toggle("wide",vid);
  dlg.innerHTML=vid
   ?`<div class="dl vid">${x}${player}<div class="info"><div class="head">${head}${btn}</div>${note}</div></div>`
-  :`<div class="dl">${x}<div class="cover">${cover(w,i)}</div><div class="info">
+  :`<div class="dl">${x}<div class="cover${finish(w)}" style="${turn(i)}">${cover(w,i)}</div><div class="info">
  ${head}
  ${note}
 ${bc?btn+player:player+btn}</div></div>`; /* Bandcamp: link first, so it's in view if Safari blocks the player */
